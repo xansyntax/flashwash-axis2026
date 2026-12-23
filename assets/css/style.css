@@ -1,0 +1,392 @@
+/* FlashWash Car & Bike Care — Pure Frontend (1:1 Visual Parity with UAS Version) */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --navy: #0F172A;
+  --navy-2: #1E293B;
+  --amber: #F59E0B;
+  --amber-hover: #D97706;
+  --bg: #E9ECEF;
+  --card: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --success: #16A34A;
+  --danger: #DC2626;
+}
+
+* { box-sizing: border-box; }
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* AXIS 2026 Keyboard Focus Accessibility */
+:focus-visible {
+  outline: 3px solid var(--amber) !important;
+  outline-offset: 2px !important;
+}
+
+.skip-link {
+  position: absolute;
+  top: -50px;
+  left: 16px;
+  background: var(--navy);
+  color: #fff;
+  padding: 8px 14px;
+  z-index: 9999;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.skip-link:focus { top: 12px; }
+
+/* Navbar */
+.fw-navbar {
+  background: var(--navy);
+  border-bottom: 3px solid var(--amber);
+  padding: 0.75rem 0;
+}
+.fw-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff !important;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+.fw-logo-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--amber);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Hero */
+.fw-hero {
+  background: linear-gradient(135deg, #0B1324 0%, #152238 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+}
+.fw-stat-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 1rem 1.35rem;
+  text-align: center;
+  min-width: 138px;
+}
+.fw-stat-pill .num {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--amber);
+  line-height: 1.15;
+}
+
+/* Cards */
+.fw-card {
+  background: var(--card);
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.fw-pkg-card {
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+  width: 100%;
+  padding: 1.35rem;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+}
+.fw-pkg-card:hover, .fw-pkg-card.active {
+  border-color: var(--amber);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.16);
+}
+.fw-pkg-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: var(--amber);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Buttons */
+.btn-amber {
+  background: var(--amber);
+  color: var(--navy);
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+}
+.btn-amber:hover {
+  background: var(--amber-hover);
+  color: var(--navy);
+}
+.btn-navy {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+}
+.btn-navy:hover {
+  background: var(--navy-2);
+  color: #fff;
+}
+
+/* Stepper 4 Tahap */
+.fw-stepper {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin: 1.35rem 0;
+}
+.fw-stepper::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 10%;
+  right: 10%;
+  height: 2.5px;
+  background: var(--border);
+  z-index: 0;
+}
+.fw-step {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  flex: 1;
+}
+.fw-step-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--border);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.fw-step.done .fw-step-circle {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--amber);
+}
+.fw-step.active .fw-step-circle {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--navy);
+  box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.22);
+}
+
+/* Loyalty Stamp Card */
+.fw-stamp-card {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 16px;
+  padding: 1.25rem;
+  border: 2px solid var(--amber);
+}
+.fw-stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.fw-stamp-slot {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  border: 1.5px dashed rgba(245, 158, 11, 0.45);
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #94A3B8;
+}
+.fw-stamp-slot.filled {
+  background: var(--amber);
+  border-style: solid;
+  border-color: var(--amber);
+  color: var(--navy);
+}
+.fw-stamp-slot.free {
+  border-style: solid;
+  border-color: rgba(255,255,255,0.65);
+  color: #fff;
+  font-size: 0.72rem;
+  text-align: center;
+  line-height: 1.15;
+}
+
+/* Panel Layout — STICKY FULL-HEIGHT SIDEBAR */
+.fw-panel-wrap {
+  display: flex;
+  min-height: 100vh;
+  align-items: flex-start;
+}
+.fw-sidebar {
+  width: 248px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background: #0F172A;
+  color: #fff;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+.fw-role-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 1.25rem;
+}
+.fw-nav-section {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #64748B;
+  text-transform: uppercase;
+  padding: 0.6rem 0.75rem 0.35rem;
+}
+.fw-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #CBD5E1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: left;
+  margin-bottom: 3px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.fw-nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.fw-nav-btn.active { background: var(--amber); color: var(--navy); font-weight: 700; }
+
+.fw-main {
+  flex: 1;
+  padding: 1.35rem 1.75rem;
+  min-width: 0;
+}
+.fw-topbar {
+  background: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  padding: 1rem 1.35rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+/* Tables */
+.fw-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.fw-table thead th {
+  background: #0F172A !important;
+  color: #fff !important;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 1rem;
+  border: none;
+}
+.fw-table thead th:first-child { border-top-left-radius: 10px; }
+.fw-table thead th:last-child { border-top-right-radius: 10px; }
+.fw-table tbody td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+/* Filter Pills */
+.fw-pill-btn {
+  border: 1px solid #E2E8F0;
+  background: #fff;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.fw-pill-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+/* Status Badges */
+.badge-status {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-block;
+}
+.st-Antre { background: #E0F2FE; color: #0369A1; }
+.st-Dicuci { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
+.st-Selesai { background: #DCFCE7; color: #15803D; }
+.st-Diambil { background: #0F172A; color: #F8FAFC; }
+
+/* Receipt / Struk */
+.fw-struk-box {
+  max-width: 360px;
+  margin: 0 auto;
+  border: 2px dashed #94A3B8;
+  border-radius: 14px;
+  padding: 1.5rem;
+  background: #fff;
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .fw-panel-wrap { flex-direction: column; }
+  .fw-sidebar { width: 100%; height: auto; position: static; }
+  .fw-main { padding: 1rem; }
+  .fw-stamp-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Print Styles (@media print) */
+@media print {
+  body { background: #fff !important; }
+  .no-print, .fw-sidebar, .fw-navbar, .btn, button, .alert { display: none !important; }
+  .fw-main { padding: 0 !important; }
+  .fw-card { border: 1px solid #000 !important; box-shadow: none !important; }
+  .print-only { display: block !important; }
+}
+.print-only { display: none; }

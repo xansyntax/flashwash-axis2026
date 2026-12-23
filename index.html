@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlashWash Car & Bike Care — Portal Pelanggan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+  <nav class="navbar navbar-expand-lg fw-navbar sticky-top">
+    <div class="container">
+      <a class="fw-brand" href="index.html">
+        <span class="fw-logo-box" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
+        <span>FlashWash <small class="fw-normal text-secondary">Car & Bike Care</small></span>
+      </a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navPublic" aria-label="Buka navigasi">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navPublic">
+        <ul class="navbar-nav align-items-lg-center gap-lg-3 mt-2 mt-lg-0">
+          <li class="nav-item"><a class="nav-link text-light" href="#katalog">Katalog Tarif</a></li>
+          <li class="nav-item"><a class="nav-link text-light" href="#daftar">Daftar Mandiri</a></li>
+          <li class="nav-item"><a class="nav-link text-light" href="#cek-status">Cek Status</a></li>
+          <li class="nav-item"><a class="btn btn-amber btn-sm px-3" href="login.html">Login Staf</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container my-4">
+    <!-- Hero -->
+    <section class="fw-hero mb-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h1 class="display-6 fw-bold mb-2">Daftar dari HP, datang <span style="color:var(--amber)">tinggal cuci.</span></h1>
+          <p class="text-light opacity-75 mb-4">Ambil antrean tanpa login, lalu cek status cucian pakai plat nomor atau kode antrean. Cuci 5x, gratis 1x otomatis per plat nomor.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#daftar" class="btn btn-amber px-4 py-2">Daftar Antrean Sekarang</a>
+            <a href="#cek-status" class="btn btn-outline-light px-4 py-2">Cek Status & Stempel</a>
+          </div>
+        </div>
+        <div class="col-lg-4 d-flex justify-content-lg-end gap-3">
+          <div class="fw-stat-pill">
+            <div class="small text-uppercase text-secondary fw-semibold">Antrean Aktif</div>
+            <div class="num" id="statAktif">0</div>
+            <div class="small text-light">Unit</div>
+          </div>
+          <div class="fw-stat-pill">
+            <div class="small text-uppercase text-secondary fw-semibold">Selesai Hari Ini</div>
+            <div class="num" id="statSelesai">0</div>
+            <div class="small text-light">Unit</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Katalog -->
+    <section id="katalog" class="mb-4">
+      <h2 class="h4 fw-bold mb-1">1. Katalog Paket & Tarif Resmi</h2>
+      <p class="text-muted small mb-3">Klik salah satu paket di bawah untuk langsung memilihnya di formulir antrean.</p>
+      <div class="row g-3" id="katalogGrid"></div>
+    </section>
+
+    <!-- 2 & 3. Daftar Mandiri & Cek Status -->
+    <div class="row g-4 mb-4">
+      <div class="col-lg-6" id="daftar">
+        <div class="fw-card p-4 h-100">
+          <h2 class="h5 fw-bold mb-3"><span class="badge bg-warning text-dark me-2">2</span>Pendaftaran Antrean Mandiri</h2>
+          <div id="daftarAlert" role="alert" aria-live="polite"></div>
+          <form id="formDaftarMandiri" novalidate>
+            <div class="mb-3">
+              <label for="inPlat" class="form-label fw-semibold">Plat Nomor Kendaraan *</label>
+              <input type="text" id="inPlat" class="form-control" placeholder="CONTOH: BM 1234 FW" required>
+              <div class="form-text">Tips demo promo 5x+1: coba ketik <strong>BM 1234 FW</strong> (sudah 5/5 stempel, cuci ke-6 Rp 0!).</div>
+            </div>
+            <div class="mb-3">
+              <label for="inNama" class="form-label fw-semibold">Nama Pelanggan *</label>
+              <input type="text" id="inNama" class="form-control" placeholder="Masukkan nama Anda" required>
+            </div>
+            <div class="mb-3">
+              <label for="inWa" class="form-label fw-semibold">Nomor WhatsApp <span class="text-muted fw-normal">(Opsional)</span></label>
+              <input type="tel" id="inWa" class="form-control" placeholder="Contoh: 081234567890">
+            </div>
+            <div class="mb-3">
+              <label for="inPaket" class="form-label fw-semibold">Pilih Paket Layanan *</label>
+              <select id="inPaket" class="form-select" required></select>
+            </div>
+            <div class="p-3 rounded-3 mb-3 d-flex justify-content-between align-items-center" style="background:#FFFBEB;border:1.5px dashed var(--amber)">
+              <div>
+                <div class="small fw-bold text-uppercase text-muted">Estimasi Tarif</div>
+                <div class="small text-muted" id="estPromoNote">Pilih paket untuk melihat estimasi</div>
+              </div>
+              <div class="fs-4 fw-bold" id="estHarga">Rp 0</div>
+            </div>
+            <button type="submit" class="btn btn-amber w-100 py-2">Daftar Antrean Sekarang →</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-6" id="cek-status">
+        <div class="fw-card p-4 h-100">
+          <h2 class="h5 fw-bold mb-3"><span class="badge bg-dark me-2">3</span>Cek Status Cucian & Stempel Member</h2>
+          <form id="formCekStatus" class="d-flex gap-2 mb-3">
+            <label for="inCariStatus" class="visually-hidden">Kode Antrean atau Plat Nomor</label>
+            <input type="text" id="inCariStatus" class="form-control" placeholder="CONTOH: FW-010 ATAU BM 1234 FW">
+            <button type="submit" class="btn btn-navy px-4">Cari</button>
+          </form>
+          <div id="hasilStatus" aria-live="polite">
+            <div class="text-center text-muted py-5 border rounded-3 bg-light">
+              Masukkan kode antrean (misal <strong>FW-010</strong>) atau plat nomor (misal <strong>BM 1234 FW</strong>) untuk melihat progres 4 tahap & kartu stempel.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Papan Antrean -->
+    <section class="fw-card p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h2 class="h5 fw-bold mb-0">Papan Antrean Berjalan Saat Ini</h2>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="btnRefreshPapan">Segarkan Data ↻</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table fw-table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Plat Nomor</th>
+              <th>Jenis</th>
+              <th>Waktu Masuk</th>
+              <th>Status</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyPapan"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center text-muted small py-3 border-top bg-white">
+    FlashWash Car & Bike Care · Pure Frontend Web App (AXIS 2026 — Kategori A) · Data tersimpan di Browser (localStorage)
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/db.js"></script>
+  <script>
+    let selectedPkgId = null;
+
+    function renderPublic() {
+      const db = DB.load();
+      const today = getTodayStr(0);
+
+      // Stats
+      const aktif = db.transaksi.filter(t => ['Antre', 'Dicuci', 'Selesai'].includes(t.status_cucian)).length;
+      const selesai = db.transaksi.filter(t => t.status_cucian === 'Diambil' && t.waktu_masuk.startsWith(today)).length;
+      document.getElementById('statAktif').textContent = aktif;
+      document.getElementById('statSelesai').textContent = selesai;
+
+      // Katalog
+      const grid = document.getElementById('katalogGrid');
+      const svgCar = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>`;
+      const svgMoto = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>`;
+      grid.innerHTML = db.layanan.map(l => `
+        <div class="col-md-6 col-lg-3">
+          <button type="button" class="fw-pkg-card ${selectedPkgId === l.id_layanan ? 'active' : ''}" onclick="pilihPaket(${l.id_layanan})">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="fw-pkg-icon">${l.jenis_kendaraan === 'Mobil' ? svgCar : svgMoto}</span>
+              <span class="badge rounded-pill ${l.jenis_kendaraan === 'Mobil' ? 'bg-primary-subtle text-primary' : 'bg-warning-subtle text-dark'} border">${escapeHtml(l.jenis_kendaraan)}</span>
+            </div>
+            <div class="fw-bold mb-3 text-dark" style="min-height:44px;font-size:0.95rem">${escapeHtml(l.nama_layanan)}</div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fs-5 fw-bold text-dark">${rupiah(l.harga)}</span>
+              <span class="small fw-semibold text-muted">Pilih →</span>
+            </div>
+          </button>
+        </div>
+      `).join('');
+
+      // Select Paket
+      const sel = document.getElementById('inPaket');
+      const curVal = sel.value;
+      sel.innerHTML = '<option value="">-- Pilih Paket Layanan --</option>' +
+        db.layanan.map(l => `<option value="${l.id_layanan}">${escapeHtml(l.nama_layanan)} (${rupiah(l.harga)})</option>`).join('');
+      if (selectedPkgId) sel.value = String(selectedPkgId);
+      else if (curVal) sel.value = curVal;
+      updateEstimasi();
+
+      // Papan Antrean
+      const berjalan = db.transaksi.filter(t => t.status_cucian !== 'Diambil').slice().reverse();
+      const tbody = document.getElementById('tbodyPapan');
+      if (!berjalan.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Belum ada antrean aktif saat ini.</td></tr>';
+      } else {
+        tbody.innerHTML = berjalan.map(t => {
+          const lay = db.layanan.find(l => l.id_layanan === t.id_layanan);
+          return `
+            <tr>
+              <td class="fw-bold">${escapeHtml(t.kode_antrean)}</td>
+              <td>${escapeHtml(t.plat_nomor)}</td>
+              <td>${lay ? escapeHtml(lay.jenis_kendaraan) : '-'}</td>
+              <td class="small text-muted">${escapeHtml(t.waktu_masuk)}</td>
+              <td><span class="badge-status st-${t.status_cucian}">${t.status_cucian}</span></td>
+              <td><button type="button" class="btn btn-sm btn-outline-dark" onclick="lacakCepat('${escapeHtml(t.kode_antrean)}')">Lacak</button></td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function pilihPaket(id) {
+      selectedPkgId = id;
+      document.getElementById('inPaket').value = String(id);
+      renderPublic();
+      document.getElementById('inPlat').focus();
+    }
+
+    function updateEstimasi() {
+      const db = DB.load();
+      const id = parseInt(document.getElementById('inPaket').value, 10);
+      const plat = normalizePlat(document.getElementById('inPlat').value);
+      const lay = db.layanan.find(l => l.id_layanan === id);
+      const estEl = document.getElementById('estHarga');
+      const noteEl = document.getElementById('estPromoNote');
+
+      if (!lay) {
+        estEl.textContent = 'Rp 0';
+        noteEl.textContent = 'Pilih paket untuk melihat estimasi';
+        return;
+      }
+      const loyal = cekLoyalitas(db, plat);
+      if (loyal.berhakGratis) {
+        estEl.innerHTML = '<span class="text-success">Rp 0 (GRATIS!)</span>';
+        noteEl.textContent = '🎉 Selamat! Plat ini berhak Reward Cuci 5x Gratis 1x.';
+      } else {
+        estEl.textContent = rupiah(lay.harga);
+        noteEl.textContent = plat ? `Stempel saat ini: ${loyal.stempel}/5 untuk plat ${plat}` : 'Tarif resmi paket terpilih';
+      }
+    }
+
+    document.getElementById('inPaket').addEventListener('change', updateEstimasi);
+    document.getElementById('inPlat').addEventListener('input', updateEstimasi);
+    document.getElementById('btnRefreshPapan').addEventListener('click', renderPublic);
+
+    document.getElementById('formDaftarMandiri').addEventListener('submit', e => {
+      e.preventDefault();
+      const db = DB.load();
+      const plat = normalizePlat(document.getElementById('inPlat').value);
+      const nama = document.getElementById('inNama').value.trim();
+      const wa = normalizeHp(document.getElementById('inWa').value);
+      const idLayanan = parseInt(document.getElementById('inPaket').value, 10);
+      const alertBox = document.getElementById('daftarAlert');
+
+      if (plat.length < 3 || nama.length < 2 || !idLayanan) {
+        alertBox.innerHTML = '<div class="alert alert-danger py-2">Mohon lengkapi Plat Nomor (min. 3 karakter), Nama Pelanggan, dan Paket Layanan.</div>';
+        return;
+      }
+
+      const lay = db.layanan.find(l => l.id_layanan === idLayanan);
+      const loyal = cekLoyalitas(db, plat);
+      const isPromo = loyal.berhakGratis ? 1 : 0;
+      const totalBayar = isPromo ? 0 : lay.harga;
+      const kode = generateKodeAntrean(db);
+      const newId = db.transaksi.reduce((m, t) => Math.max(m, t.id_transaksi), 0) + 1;
+
+      db.transaksi.push({
+        id_transaksi: newId,
+        kode_antrean: kode,
+        plat_nomor: plat,
+        nama_pelanggan: nama,
+        no_hp: wa || null,
+        id_layanan: idLayanan,
+        id_user: null,
+        total_bayar: totalBayar,
+        is_promo: isPromo,
+        status_cucian: 'Antre',
+        waktu_masuk: getNowTimestamp()
+      });
+      DB.save(db);
+
+      alertBox.innerHTML = `<div class="alert alert-success py-2">
+        <strong>Berhasil terdaftar!</strong> Kode Antrean Anda: <strong>${kode}</strong> (${plat}) — Tagihan: <strong>${isPromo ? 'Rp 0 (PROMO 5x+1)' : rupiah(totalBayar)}</strong>.
+      </div>`;
+      e.target.reset();
+      selectedPkgId = null;
+      renderPublic();
+      lacakCepat(kode);
+    });
+
+    function lacakCepat(kataKunci) {
+      document.getElementById('inCariStatus').value = kataKunci;
+      tampilkanStatus(kataKunci);
+      document.getElementById('cek-status').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function tampilkanStatus(q) {
+      const db = DB.load();
+      const key = String(q || '').trim().toUpperCase();
+      const box = document.getElementById('hasilStatus');
+      if (!key) return;
+
+      const matches = db.transaksi.filter(t =>
+        t.kode_antrean.toUpperCase() === key || t.plat_nomor.toUpperCase() === normalizePlat(key)
+      );
+      if (!matches.length) {
+        box.innerHTML = `<div class="alert alert-warning">Data antrean untuk <strong>${escapeHtml(key)}</strong> tidak ditemukan.</div>`;
+        return;
+      }
+      const trx = matches[matches.length - 1];
+      const lay = db.layanan.find(l => l.id_layanan === trx.id_layanan);
+      const steps = ['Antre', 'Dicuci', 'Selesai', 'Diambil'];
+      const curIdx = steps.indexOf(trx.status_cucian);
+      const loyal = cekLoyalitas(db, trx.plat_nomor);
+
+      let slotsHtml = '';
+      for (let i = 1; i <= 5; i++) {
+        slotsHtml += `<div class="fw-stamp-slot ${i <= loyal.stempel ? 'filled' : ''}">${i <= loyal.stempel ? '✓' : i}</div>`;
+      }
+      slotsHtml += `<div class="fw-stamp-slot free ${loyal.berhakGratis ? 'filled' : ''}">FREE<br>1X!</div>`;
+
+      box.innerHTML = `
+        <div class="border rounded-3 p-3 mb-3 bg-white">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="fs-5 fw-bold">${escapeHtml(trx.kode_antrean)} · ${escapeHtml(trx.plat_nomor)}</div>
+              <div class="small text-muted">${escapeHtml(trx.nama_pelanggan)} — ${lay ? escapeHtml(lay.nama_layanan) : '-'}</div>
+            </div>
+            <span class="badge-status st-${trx.status_cucian}">${trx.status_cucian}</span>
+          </div>
+          <div class="fw-stepper">
+            ${steps.map((s, idx) => `
+              <div class="fw-step ${idx < curIdx ? 'done' : (idx === curIdx ? 'active' : '')}">
+                <div class="fw-step-circle">${idx < curIdx ? '✓' : idx + 1}</div>
+                <div class="small fw-semibold">${s}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="d-flex justify-content-between small pt-2 border-top">
+            <span class="text-muted">Masuk: <strong>${escapeHtml(trx.waktu_masuk)}</strong></span>
+            <span>Tagihan: <strong>${trx.is_promo === 1 ? 'Rp 0 (GRATIS)' : rupiah(trx.total_bayar)}</strong></span>
+          </div>
+        </div>
+        <div class="fw-stamp-card">
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="fw-bold" style="color:var(--amber)">Kartu Stempel Loyalitas</div>
+            <span class="badge bg-warning text-dark">${loyal.stempel}/5 Stempel</span>
+          </div>
+          <div class="small text-light opacity-75 mt-1">
+            Total cuci selesai: <strong>${loyal.riwayat}x</strong>.
+            ${loyal.berhakGratis ? '🎉 Cuci berikutnya GRATIS!' : `Sisa <strong>${5 - loyal.stempel}x</strong> lagi untuk cuci gratis!`}
+          </div>
+          <div class="fw-stamp-grid">${slotsHtml}</div>
+        </div>
+      `;
+    }
+
+    document.getElementById('formCekStatus').addEventListener('submit', e => {
+      e.preventDefault();
+      tampilkanStatus(document.getElementById('inCariStatus').value);
+    });
+
+    renderPublic();
+  </script>
+</body>
+</html>

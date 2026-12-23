@@ -3,7 +3,7 @@
 AXIS 2026 | Frontend Development Competition | GALAKSI 2026
 
 **Kategori:** A  
-**Tim:** [Isi Nama Tim]  
+**Tim:** HexaSyntax  
 **Perguruan Tinggi:** Universitas Islam Negeri Sultan Syarif Kasim Riau  
 **Status proyek:** Siap dinilai
 
